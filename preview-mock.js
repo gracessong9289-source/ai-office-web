@@ -22,6 +22,9 @@
     if (new URLSearchParams(location.search).get('tab') === 'room') {
       sessionStorage.setItem('ai-office.tab', 'room');
       sessionStorage.setItem('ai-office.mode', 'meeting');
+    } else {
+      sessionStorage.setItem('ai-office.tab', 'desk');
+      sessionStorage.setItem('ai-office.mode', 'single');
     }
   } catch (error) {
     /* 무시 */
