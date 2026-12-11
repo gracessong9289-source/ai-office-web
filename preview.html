@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>AI 비서실 · 디자인 미리보기(데모)</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      body { background: #dfe3ea; }
+      .app { box-shadow: 0 10px 40px rgba(0,0,0,.08); }
+    </style>
+  </head>
+  <body>
+    <div id="gate" class="gate" hidden>
+      <div class="gate-card">
+        <div class="gate-logo">🏢</div>
+        <h1 class="gate-title">AI 비서실</h1>
+        <p class="gate-sub">피클 AI · 메타 뮤즈가 함께 쓰는 대화방</p>
+        <div id="gate-setup" hidden></div>
+        <div id="gate-login" hidden><div id="gsi-button"></div><p id="gate-message"></p></div>
+      </div>
+    </div>
+
+    <div id="app" class="app" hidden>
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-logo" aria-hidden="true">🏢</span>
+          <div class="brand-text">
+            <strong>AI 비서실</strong>
+            <span id="who" class="who"></span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span id="sync-dot" class="sync-dot"></span>
+          <button id="logout" class="ghost-button" type="button">나가기</button>
+        </div>
+      </header>
+
+      <nav class="tabs" role="tablist" aria-label="화면 선택">
+        <button class="tab is-active" data-tab="desk" role="tab" aria-selected="true">📋 비서실 지시</button>
+        <button class="tab" data-tab="room" role="tab" aria-selected="false">💬 에이전트 채팅방</button>
+      </nav>
+
+      <main class="main">
+        <section id="tab-desk" class="panel" role="tabpanel">
+          <form id="desk-form" class="card composer-card">
+            <label class="field-label" for="desk-target">누구에게 물어볼까요</label>
+            <div class="segmented" id="desk-target" role="radiogroup">
+              <button type="button" class="seg is-active" data-target="muse" role="radio" aria-checked="true">✨ 메타 뮤즈</button>
+              <button type="button" class="seg" data-target="pickle" role="radio" aria-checked="false">🥒 피클 AI</button>
+            </div>
+            <label class="field-label" for="desk-input">한 번만 물어보기</label>
+            <textarea id="desk-input" rows="3" maxlength="4000" placeholder="예: 내일 아침 브리핑에 넣을 세 줄만 정리해 줘."></textarea>
+            <div class="form-foot">
+              <span id="desk-count" class="counter">0 / 4000</span>
+              <button type="submit" class="primary-button">보내기</button>
+            </div>
+          </form>
+          <div class="list-head"><h2>최근 지시</h2><span id="desk-synced" class="muted"></span></div>
+          <div id="desk-list" class="desk-list"></div>
+        </section>
+
+        <section id="tab-room" class="panel room-panel is-hidden" role="tabpanel">
+          <div id="room-messages" class="messages" aria-live="polite"></div>
+          <div class="composer">
+            <div class="mode-row">
+              <div class="mode-toggle" role="group">
+                <button type="button" class="mode is-active" data-mode="single">💬 1회 질문</button>
+                <button type="button" class="mode" data-mode="meeting">🤝 자동 회의</button>
+              </div>
+              <div id="mode-pills" class="pills" role="group"></div>
+            </div>
+            <p id="composer-hint" class="hint"></p>
+            <form id="room-form" class="message-form">
+              <textarea id="room-input" rows="2" maxlength="4000" placeholder="메시지를 입력하세요"></textarea>
+              <button type="submit" class="send-button">보내기</button>
+            </form>
+            <div class="composer-foot">
+              <p id="room-status" class="status" role="status"></p>
+              <div class="tools">
+                <button type="button" id="clear" class="ghost-button">정리</button>
+                <button type="button" id="undo" class="ghost-button" hidden>되돌리기</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <script src="config.js"></script>
+    <script src="preview-mock.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
