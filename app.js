@@ -396,7 +396,9 @@
     if (!state.session) return;
     try {
       const data = await api('/api/agent-chat/feed?limit=200');
-      state.items = Array.isArray(data.items) ? data.items : [];
+      const incoming = Array.isArray(data.items) ? data.items.slice() : [];
+      incoming.sort((a, b) => (a.created_at < b.created_at ? -1 : a.created_at > b.created_at ? 1 : 0));
+      state.items = incoming;
       state.lastSync = new Date();
       setSync('live');
       render();
